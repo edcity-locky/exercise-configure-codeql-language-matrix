@@ -14,12 +14,25 @@ jobs:
       actions: read
       contents: read
 
+
+    # 👇 Language matrix — add any languages you want to demonstrate
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [ "javascript", "python" ]  # <— edit this list freely
+
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v2
 
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v1
+        with:
+          languages: ${{ matrix.language }}
+          # Optional: if you have a config file, include it:
+          # config-file: ./.github/codeql/codeql-config.yml
+
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v1
